@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Würfeltisch">
+  <defs>
+    <radialGradient id="felt" cx=".45" cy=".35" r=".72">
+      <stop stop-color="#185949"/>
+      <stop offset="1" stop-color="#052522"/>
+    </radialGradient>
+    <linearGradient id="edge" x2=".28" y2="1">
+      <stop stop-color="#fff3c3"/>
+      <stop offset=".35" stop-color="#f8d694"/>
+      <stop offset=".78" stop-color="#d69f55"/>
+      <stop offset="1" stop-color="#ffe2a0"/>
+    </linearGradient>
+    <linearGradient id="stone" x2=".1" y2="1">
+      <stop stop-color="#29806b"/>
+      <stop offset="1" stop-color="#0b3430"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#felt)"/>
+  <g stroke="url(#edge)" fill="none" stroke-width="2" opacity=".53">
+    <circle cx="256" cy="256" r="220"/>
+    <circle cx="256" cy="256" r="212" stroke-dasharray="2 12.8" stroke-width="6"/>
+  </g>
+  <path fill="#f3cb83" d="M66 79l4-13 13-4-13-4-4-13-4 13-13 4 13 4zM446 79l4-13 13-4-13-4-4-13-4 13-13 4 13 4zM66 467l4-13 13-4-13-4-4-13-4 13-13 4 13 4zM446 467l4-13 13-4-13-4-4-13-4 13-13 4 13 4z"/>
+  <path d="M256 64L422 160V352L256 448 90 352V160Z" fill="#082c2a"/>
+  <path d="M256 128L90 160 256 64ZM90 352L139 331 256 448Z" fill="#42977d"/>
+  <path d="M256 128L422 160 256 64ZM139 331L256 448 373 331ZM90 160V352L139 331Z" fill="#155142"/>
+  <path d="M256 128L422 160 373 331Z" fill="#206352"/>
+  <path d="M256 128L90 160 139 331Z" fill="#36866e"/>
+  <path d="M256 128L139 331H373Z" fill="url(#stone)"/>
+  <g fill="none" stroke="url(#edge)" stroke-linejoin="round" stroke-width="7">
+    <path d="M256 64L422 160V352L256 448 90 352V160Z" stroke-width="11"/>
+    <path d="M256 64V128L90 160 139 331 90 352M139 331L256 448 373 331 422 352M373 331L422 160 256 128M256 128L139 331H373Z"/>
+  </g>
+  <g fill="#fff1bc" fill-rule="evenodd" transform="translate(24 22) scale(.91 .93)">
+    <path d="M190 303V293L217 265C232 249 228 235 215 235Q204 235 196 248L188 242C191 229 204 221 218 221C242 221 257 241 236 265L212 289 235 289 241 278 249 278 245 303Z"/>
+    <path d="M288 221C331 221 331 305 288 305C245 305 245 221 288 221ZM288 232C268 232 268 294 288 294C308 294 308 232 288 232Z"/>
+  </g>
+</svg>
