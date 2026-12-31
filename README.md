@@ -34,3 +34,5 @@ npm run preview
 Der Service Worker läuft im Produktionsbuild unter HTTPS oder auf localhost. Für die Entwicklung ohne Cache dient `npm run dev`. Der Build erzeugt `dist/sw.js` aus der vollständigen Dateiliste, einschließlich des Physik-Workers. Eine neue Version wird nach erfolgreichem Caching und Schließen der offenen App-Fenster aktiv.
 
 Die GitHub-Action testet Pull Requests und veröffentlicht nach bestandenem Test und Build den Inhalt von `dist/` bei Änderungen auf `main`. In den Repository-Einstellungen ist **Pages → GitHub Actions** die Quelle. Die verwendeten Open-Source-Lizenzen stehen in [THIRD-PARTY-NOTICES.txt](public/THIRD-PARTY-NOTICES.txt).
+
+Der zusätzliche WebKit-Test läuft in der CI mit mobiler Bildschirmgröße. Nach einem ersten Wurf stoppt er den lokalen Testserver. Anschließend öffnet er die App erneut, würfelt einen W100 und einen Mischwurf mit 3D-Physik und prüft den Verlauf. Für den lokalen Test nach dem Build zuerst `npx playwright install --with-deps webkit` und dann `npm run test:webkit` ausführen.

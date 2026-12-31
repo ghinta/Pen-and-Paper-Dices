@@ -1,4 +1,4 @@
-import { align, hull, rotation, type Transform } from './geometry'
+import { align, hull, rotation, shape, type Transform } from './geometry'
 import { die, felt } from './art'
 import type { Piece, Roll } from './roll'
 import type { SimulationInput, SimulationResult, SimulationFailure } from './physics'
@@ -36,7 +36,13 @@ function shadow(c: CanvasRenderingContext2D, x: number, y: number, r: number, he
   c.restore()
 }
 
-type Scene = SimulationResult & { basis: Transform[]; width: number; height: number; length: number }
+type Scene = SimulationResult & {
+  basis: Transform[]
+  angles: number[]
+  width: number
+  height: number
+  length: number
+}
 type Draw = { i: number; x: number; y: number; r: number; h: number; transform?: Transform }
 
 export class Table {
@@ -103,7 +109,7 @@ export class Table {
   // Orthographic projection with a slightly tilted view. Depth changes the
   // contact shadow, apparent size, draw order and vertical position.
   private positions(s: Scene): Draw[] {
-    const k = Math.min(this.width / s.width, this.height / s.height)
+    const k = Math.min((this.width - 36) / s.width, (this.height * 0.88) / s.height)
     const radius = s.radius * k
     const stride = this.pieces.length * 7
     return this.pieces
@@ -134,7 +140,17 @@ export class Table {
     for (const { i, x, y, r, h, transform } of d) {
       c.save()
       if (!this.complete && this.keep >= 0 && i !== this.keep) c.globalAlpha = 0.52
-      die(c, this.pieces[i], x, y - Math.min(r * 0.32, 26) * h, r, transform)
+      die(
+        c,
+        this.pieces[i],
+        x,
+        y - Math.min(r * 0.32, 26) * h,
+        r,
+        transform,
+        false,
+        false,
+        this.scene?.angles[i],
+      )
       c.restore()
     }
   }
@@ -155,7 +171,13 @@ export class Table {
     const basis = this.pieces.map((piece, i) =>
       align(piece, rotation(message.frames, (length - 1) * stride + i * 7 + 3)),
     )
-    this.scene = { ...message, basis, width: w, height: h, length }
+    const angles = this.pieces.map((piece, i) => {
+      if (piece.n !== 10) return 0
+      const end = rotation(message.frames, (length - 1) * stride + i * 7 + 3)
+      const [x, y] = end(basis[i](shape(piece.n)[piece.face - 1].X))
+      return -Math.atan2(y, x)
+    })
+    this.scene = { ...message, basis, angles, width: w, height: h, length }
     const start = performance.now()
     const tick = (now: number) => {
       const frame = Math.floor((now - start) * message.fps)

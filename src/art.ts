@@ -28,6 +28,7 @@ export function die(
   transform?: Transform,
   mini = false,
   bright = false,
+  topAngle = 0,
 ) {
   const { n, face, kind } = d,
     model = shape(n),
@@ -53,7 +54,7 @@ export function die(
     .sort((a, b) => a.norm[2] - b.norm[2])
   const ps = (p: Vec) => scale(T(p), r)
   for (const { g, norm } of visible) {
-    const [nx, ny, nz] = norm,
+    const nz = norm[2],
       points = g.vs.map(ps),
       p = ps(g.center),
       k = dot(norm, [-0.42, -0.57, 0.7])
@@ -121,6 +122,9 @@ export function die(
     polygon(ctx, points)
     ctx.clip()
     ctx.transform(X[0], X[1], Y[0], Y[1], p[0], p[1])
+    // For the kite-shaped percentile dice, place the numeral once in the
+    // tangent plane so it will be upright when the die has come to rest.
+    if (g === f && topAngle) ctx.rotate(topAngle)
     const size = g.rad * r * (label.length === 2 ? 1.32 : 1.6)
     ctx.font = 'bold ' + size + 'px Georgia, "Times New Roman", serif'
     ctx.textBaseline = 'alphabetic'
